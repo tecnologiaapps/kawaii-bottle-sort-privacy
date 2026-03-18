@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy – Kawaii Bottle Sort</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --pink:    #FFC1E3;
+      --lavender:#D7C6FF;
+      --mint:    #C3F0DC;
+      --peach:   #FFD9C0;
+      --blue:    #C0E4FF;
+      --yellow:  #FFF3C0;
+      --purple:  #4A3B6F;
+      --white:   #FFFAFF;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(160deg, #f5e6ff 0%, #ffe6f5 30%, #e6f5ff 60%, #e6fff5 100%);
+      color: var(--purple);
+      min-height: 100vh;
+      padding: 0 0 60px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* floating blobs */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: .35;
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::before {
+      width: 420px; height: 420px;
+      background: var(--pink);
+      top: -100px; left: -120px;
+      animation: drift 9s ease-in-out infinite alternate;
+    }
+    body::after {
+      width: 360px; height: 360px;
+      background: var(--lavender);
+      bottom: -80px; right: -100px;
+      animation: drift 11s ease-in-out infinite alternate-reverse;
+    }
+    @keyframes drift { to { transform: translate(30px, 20px); } }
+
+    /* floating hearts / stars decoration */
+    .deco {
+      position: fixed;
+      font-size: 1.4rem;
+      opacity: .18;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0%   { transform: translateY(0) rotate(0deg); opacity: .18; }
+      100% { transform: translateY(-100vh) rotate(30deg); opacity: 0; }
+    }
+
+    /* header */
+    header {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 54px 24px 36px;
+    }
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: white;
+      border-radius: 50px;
+      padding: 10px 24px;
+      box-shadow: 0 4px 18px rgba(74,59,111,.13);
+      margin-bottom: 28px;
+      font-size: .85rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+      color: var(--purple);
+      opacity: .8;
+    }
+    .logo-badge span { font-size: 1.2rem; }
+    h1 {
+      font-size: clamp(2rem, 7vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #b07bff, #ff7bc8, #7bc8ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 14px;
+    }
+    .subtitle {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--purple);
+      opacity: .6;
+    }
+
+    /* pill chips */
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 24px 40px;
+      position: relative;
+      z-index: 1;
+    }
+    .chip {
+      background: white;
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--purple);
+      box-shadow: 0 2px 10px rgba(74,59,111,.1);
+    }
+
+    /* main card */
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255,255,255,.72);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 32px 32px 28px;
+      box-shadow: 0 4px 24px rgba(74,59,111,.09);
+      border: 1.5px solid rgba(255,255,255,.9);
+      transition: transform .2s, box-shadow .2s;
+    }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgba(74,59,111,.14); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .icon-bubble {
+      width: 48px; height: 48px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+    .icon-bubble.pink    { background: var(--pink); }
+    .icon-bubble.lav     { background: var(--lavender); }
+    .icon-bubble.mint    { background: var(--mint); }
+    .icon-bubble.peach   { background: var(--peach); }
+    .icon-bubble.blue    { background: var(--blue); }
+    .icon-bubble.yellow  { background: var(--yellow); }
+
+    h2 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--purple);
+    }
+
+    p, li {
+      font-size: .97rem;
+      font-weight: 600;
+      line-height: 1.75;
+      color: #5a4d80;
+    }
+    ul { padding-left: 20px; }
+    ul li { margin-bottom: 6px; }
+    ul li::marker { color: #b07bff; }
+
+    strong { color: var(--purple); font-weight: 800; }
+
+    /* highlight box */
+    .highlight {
+      background: linear-gradient(135deg, rgba(255,193,227,.35), rgba(215,198,255,.35));
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-top: 14px;
+      border-left: 4px solid var(--pink);
+    }
+    .highlight p { font-size: .9rem; }
+
+    /* effective date banner */
+    .date-banner {
+      text-align: center;
+      background: linear-gradient(135deg, var(--pink), var(--lavender));
+      border-radius: 50px;
+      padding: 12px 28px;
+      font-size: .85rem;
+      font-weight: 800;
+      color: var(--purple);
+      box-shadow: 0 4px 14px rgba(176,123,255,.25);
+      max-width: 340px;
+      margin: 0 auto 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* footer */
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      margin-top: 48px;
+      padding: 0 24px;
+      font-size: .82rem;
+      font-weight: 700;
+      color: var(--purple);
+      opacity: .5;
+    }
+    footer a {
+      color: var(--purple);
+      text-decoration: none;
+      border-bottom: 2px solid var(--pink);
+      padding-bottom: 1px;
+    }
+
+    @media (max-width: 480px) {
+      .card { padding: 24px 20px 20px; }
+      h1 { font-size: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- floating decorations -->
+  <div class="deco" style="left:8%; animation-duration:14s; animation-delay:0s; top:100%">🌸</div>
+  <div class="deco" style="left:22%; animation-duration:18s; animation-delay:3s; top:100%">⭐</div>
+  <div class="deco" style="left:55%; animation-duration:12s; animation-delay:1s; top:100%">💜</div>
+  <div class="deco" style="left:75%; animation-duration:16s; animation-delay:5s; top:100%">✨</div>
+  <div class="deco" style="left:88%; animation-duration:20s; animation-delay:2s; top:100%">🍬</div>
+  <div class="deco" style="left:40%; animation-duration:22s; animation-delay:7s; top:100%">🌷</div>
+
+  <header>
+    <div class="logo-badge"><span>🍼</span> Kawaii Bottle Sort</div>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Simple, honest & kawaii 🌸</p>
+  </header>
+
+  <div class="chips">
+    <div class="chip">🔒 Your Data</div>
+    <div class="chip">📱 Mobile App</div>
+    <div class="chip">🌍 All Regions</div>
+    <div class="chip">✅ GDPR Friendly</div>
+  </div>
+
+  <div class="date-banner">📅 Effective Date: June 1, 2025</div>
+
+  <main>
+
+    <!-- Intro -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-bubble pink">👋</div>
+        <h2>Hello there!</h2>
+      </div>
+      <p>
+        Welcome to <strong>Kawaii Bottle Sort</strong> ("we", "our", or "us"). This Privacy Policy explains how we handle information when you use our mobile game. By downloading and playing Kawaii Bottle Sort, you agree to the practices described in this policy.
+      </p>
+      <div class="highlight">
+        <p>We believe in keeping things simple and transparent. Please take a moment to read this — it's shorter than you think! 🌸</p>
+      </div>
+    </div>
+
+    <!-- Information We Collect -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-bubble lav">📋</div>
+        <h2>Information We May Collect</h2>
+      </div>
+      <p>When you use our app, certain information may be collected automatically or provided by third-party services, including:</p>
+      <ul>
+        <li><strong>Device information</strong> — such as device model, operating system version, and unique device identifiers.</li>
+        <li><strong>Usage data</strong> — such as game progress, levels played, session duration, and in-app interactions.</li>
+        <li><strong>Advertising data</strong> — collected by third-party ad networks (such as Google AdMob) to serve relevant advertisements, which may include your approximate location, IP address, and ad interaction data.</li>
+        <li><strong>Crash reports and diagnostics</strong> — to help us improve app stability and performance.</li>
+      </ul>
+      <p style="margin-top:14px;">We do <strong>not</strong> collect your name, email address, or any personally identifiable information directly through the app.</p>
+    </div>
+
+    <!-- How We Use Your Data -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-bubble mint">🔍</div>
+        <h2>How We Use Your Information</h2>
+      </div>
+      <p>The information collected may be used to:</p>
+      <ul>
+        <li>Operate, maintain, and improve the game experience.</li>
+        <li>Serve advertisements through third-party ad networks.</li>
+        <li>Analyze usage patterns to enhance gameplay and fix bugs.</li>
+        <li>Ensure compliance with legal obligations.</li>
+        <li>Detect and prevent fraudulent or abusive behavior.</li>
+      </ul>
+      <div class="highlight">
+        <p>Data collected through advertising partners may be retained and used by those partners in accordance with their own privacy policies. We encourage you to review Google's Privacy Policy at <strong>policies.google.com</strong>.</p>
+      </div>
+    </div>
+
+    <!-- Third Party -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-bubble peach">🤝</div>
+        <h2>Third-Party Services</h2>
+      </div>
+      <p>
+        Our app may use third-party services that collect data used to identify you or serve personalized content. These services operate under their own privacy policies, and we are not responsible for their practices. Third-party services we may use include:
+      </p>
+      <ul>
+        <li><strong>Google AdMob</strong> — for serving ads and measuring ad performance.</li>
+        <li><strong>Google Play Services</strong> — for app distribution and basic analytics.</li>
+        <li><strong>Firebase / Crashlytics</strong> — for crash reporting and diagnostics.</li>
+      </ul>
+      <p style="margin-top:14px;">These third parties may collect, store, and use your data independently. By using the app, you acknowledge and consent to this data sharing.</p>
+    </div>
+
+    <!-- Data Retention -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-bubble blue">🗄️</div>
+        <h2>Data Retention</h2>
+      </div>
+      <p>
+        We and our third-party partners may retain collected data for as long as necessary to fulfill the purposes described in this policy, or as required by law. Advertising partners may retain data for their own purposes, including ad targeting, frequency capping, and fraud prevention, for periods determined by their own policies.
+      </p>
+      <p style="margin-top:12px;">
+        You may request deletion of locally stored data by uninstalling the app from your device.
+      </p>
+    </div>
+
+    <!-- Children -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-bubble yellow">🧒</div>
+        <h2>Children's Privacy</h2>
+      </div>
+      <p>
+        Our app is designed for a general audience and is not directed at children under the age of 13. We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us and we will take steps to remove such information.
+      </p>
+    </div>
+
+    <!-- Your Rights -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-bubble pink">✅</div>
+        <h2>Your Rights</h2>
+      </div>
+      <p>Depending on your location, you may have rights regarding your personal data, including:</p>
+      <ul>
+        <li>The right to access data collected about you.</li>
+        <li>The right to request correction or deletion of your data.</li>
+        <li>The right to opt out of personalized advertising (via your device settings).</li>
+        <li>Rights under GDPR (EU residents) or CCPA (California residents).</li>
+      </ul>
+      <p style="margin-top:14px;">To exercise your rights, please contact us using the information below.</p>
+    </div>
+
+    <!-- Changes -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-bubble lav">📝</div>
+        <h2>Changes to This Policy</h2>
+      </div>
+      <p>
+        We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated effective date. We encourage you to review this policy periodically. Continued use of the app after changes constitutes your acceptance of the revised policy.
+      </p>
+    </div>
+
+    <!-- Contact -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon-bubble mint">💌</div>
+        <h2>Contact Us</h2>
+      </div>
+      <p>
+        If you have any questions, concerns, or requests regarding this Privacy Policy, please reach out to us at:
+      </p>
+      <div class="highlight" style="margin-top:16px;">
+        <p>📧 <a href="mailto:TecnoApps@proton.me" style="color: var(--purple); font-weight: 800; text-decoration: none; border-bottom: 2px solid var(--pink);">TecnoApps@proton.me</a><br />
+        We will do our best to respond within a reasonable timeframe. 🌸</p>
+      </div>
+    </div>
+
+  </main>
+
+  <footer>
+    <p>© 2025 Kawaii Bottle Sort. Made with 💜 and lots of pastel colors.</p>
+    <p style="margin-top:6px; opacity:.7;">All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
